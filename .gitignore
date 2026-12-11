@@ -2,16 +2,20 @@
 node_modules/
 package-lock.json
 
-# Authentication
+# Authentication session
 auth/
 
-# Logs
-*.log
-logs/
-
-# Environment
+# Local environment
 .env
 .env.local
+.env.*.local
+!.env.example
+
+# Runtime data
+data/*.json
+data/*.tmp
+logs/
+*.log
 
 # OS
 .DS_Store

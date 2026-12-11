@@ -1,22 +1,45 @@
 {
   "bot": {
     "name": "ALx-MD",
-    "version": "2.0.0",
-    "prefix": "/",
-    "auth": "pr",
-    "privateMode": true
+    "version": "3.0.0",
+    "prefix": ".",
+    "auth": "pairing",
+    "privateMode": true,
+    "timezone": "Asia/Kolkata",
+    "markOnline": true
   },
   "owner": {
     "number": "919876543210",
     "name": "DebaTej"
   },
   "features": {
-    "autoReply": false,
-    "antiSpam": false,
-    "welcomeMsg": false
+    "autoRead": false,
+    "autoTyping": false,
+    "rejectCalls": false,
+    "antilinkDefault": false,
+    "welcomeDefault": false,
+    "goodbyeDefault": false,
+    "warnLimit": 3
   },
   "limits": {
+    "cooldown": 3000,
     "messageDelay": 1000,
-    "maxRetries": 3
+    "maxRetries": 3,
+    "maxMediaMb": 64
+  },
+  "api": {
+    "ytCookie": "",
+    "igCookie": "",
+    "githubToken": "",
+    "aiModel": "openai",
+    "aiImageModel": "flux"
+  },
+  "log": {
+    "level": "info"
+  },
+  "paths": {
+    "session": "auth",
+    "data": "data",
+    "commands": "commands"
   }
 }

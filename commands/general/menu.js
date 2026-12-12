@@ -29,7 +29,7 @@ export default {
         botName: settings.get('bot.name', 'ALx-MD'),
         ownerName: settings.get('owner.name', ''),
         version: settings.get('bot.version', '3.0.0'),
-        mode: settings.isPrivate() ? '🔒 private' : '🌐 public'
+        mode: settings.isPrivate() ? 'private' : 'public'
       })
     )
   }

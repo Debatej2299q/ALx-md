@@ -17,7 +17,7 @@ export default {
       '┃ ✦ Status : 🟢 online',
       `┃ ✦ Uptime : ${runtime(process.uptime())}`,
       `┃ ✦ Prefix : ${ctx.prefix}`,
-      `┃ ✦ Mode : ${settings.isPrivate() ? '🔒 private' : '🌐 public'}`,
+      `┃ ✦ Mode : ${settings.isPrivate() ? 'private' : 'public'}`,
       `┃ ✦ Commands : ${unique}`,
       `┃ ✦ RAM : ${bytes(memory.rss)}`,
       `┃ ✦ Time : ${timeIn(settings.get('bot.timezone', 'Asia/Kolkata'))}`,

@@ -1,7 +1,7 @@
 # ALx-MD
 
 A modern, modular WhatsApp bot powered by **Baileys 7.2.1**. ALx-MD ships with
-92 commands across general, tools, fun, group, downloader, owner, and utility
+94 commands across general, tools, fun, group, downloader, owner, and utility
 categories — plus a clean folder-based architecture that makes adding your own
 commands trivial.
 
@@ -18,7 +18,7 @@ commands trivial.
 - ⚙️ **Layered configuration** — runtime settings → `.env` → `config.json` → defaults.
 - 👑 **Owner controls** — private/public mode, broadcast, restart, shutdown, stats.
 - 🛡️ **Group moderation** — antilink, warnings, welcome, goodbye, promote/demote, tag-all.
-- 📥 **Downloaders** — YouTube audio/video, TikTok, Instagram.
+- 📥 **Downloaders** — YouTube audio/video, TikTok, Instagram, and Pinterest (with sticker packs).
 - 🎨 **Media tools** — stickers, image conversion, TTS, QR codes, AI images.
 - 📊 **Persistence** — JSON storage for group settings, warnings, and usage stats.
 - ♻️ **Hot reload** — reload commands without restarting the process (`.reload`).
@@ -215,6 +215,8 @@ Admin or owner permissions are enforced where required.
 | Command | Aliases | Description |
 | ------- | ------- | ----------- |
 | `insta` | `ig`, `instagram`, `reel` | Download Instagram posts, reels or photos |
+| `pinterest` | `pint`, `pin` | Search Pinterest and send photos or stickers |
+| `pint-pack` | `pinpack`, `pintpack`, `pinterest-pack` | Build a Pinterest sticker pack from a search |
 | `play` | `song`, `music` | Download audio from YouTube |
 | `tiktok` | `tt`, `ttdl` | Download a TikTok video or photo slideshow |
 | `video` | `ytvideo`, `mp4` | Download a YouTube video as MP4 |
@@ -222,6 +224,19 @@ Admin or owner permissions are enforced where required.
 
 > Instagram downloads need a valid `IG_COOKIE`. YouTube may require `YT_COOKIE`
 > for age-restricted or bot-checked videos.
+
+**Pinterest examples**
+
+```text
+.pint cat aesthetic img 3     # send 3 photos
+.pint cat aesthetic s 5       # send 5 stickers
+.pint s 5 cat aesthetic       # same, mode/quantity can be anywhere
+.pint-pack cat aesthetic 10   # send a 10-sticker pack named "Cat Aesthetic"
+```
+
+`pint-pack` sends a batch of stickers that share the same pack name and author
+metadata. WhatsApp does not expose a bot API for installing native sticker
+packs, so the pack is delivered as sequential stickers.
 
 ### 👑 Owner
 

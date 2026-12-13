@@ -19,7 +19,7 @@ commands trivial.
 - 👑 **Owner controls** — private/public mode, broadcast, restart, shutdown, stats.
 - 🛡️ **Group moderation** — antilink, warnings, welcome, goodbye, promote/demote, tag-all.
 - 😴 **AFK mode** — persistent away status with mention/reply notices in groups and DMs.
-- 📥 **Downloaders** — YouTube audio/video, TikTok, Instagram, and Pinterest (with sticker packs).
+- 📥 **Downloaders** — YouTube audio/video, TikTok, Instagram, and Pinterest (with native sticker packs).
 - 🎨 **Media tools** — stickers, image conversion, TTS, QR codes, AI images.
 - 📊 **Persistence** — JSON storage for group settings, warnings, and usage stats.
 - ♻️ **Hot reload** — reload commands without restarting the process (`.reload`).
@@ -217,7 +217,7 @@ Admin or owner permissions are enforced where required.
 | ------- | ------- | ----------- |
 | `insta` | `ig`, `instagram`, `reel` | Download Instagram posts, reels or photos |
 | `pinterest` | `pint`, `pin` | Search Pinterest and send photos or stickers |
-| `pint-pack` | `pinpack`, `pintpack`, `pinterest-pack` | Build a Pinterest sticker pack from a search |
+| `pint-pack` | `pinpack`, `pintpack`, `pinterest-pack` | Send a real WhatsApp sticker pack built from a Pinterest search |
 | `play` | `song`, `music` | Download audio from YouTube |
 | `tiktok` | `tt`, `ttdl` | Download a TikTok video or photo slideshow |
 | `video` | `ytvideo`, `mp4` | Download a YouTube video as MP4 |
@@ -235,9 +235,10 @@ Admin or owner permissions are enforced where required.
 .pint-pack cat aesthetic 10   # send a 10-sticker pack named "Cat Aesthetic"
 ```
 
-`pint-pack` sends a batch of stickers that share the same pack name and author
-metadata. WhatsApp does not expose a bot API for installing native sticker
-packs, so the pack is delivered as sequential stickers.
+`pint-pack` sends a real WhatsApp sticker pack: the bot builds the pack ZIP,
+uploads it, and relays a native `stickerPackMessage`, so the whole set can be
+added with one tap. Quantity is 3–30 (default 10). If the pack message cannot
+be sent, the bot falls back to individual stickers.
 
 ### 👑 Owner
 

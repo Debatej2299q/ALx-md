@@ -26,6 +26,11 @@ import { getMedia, downloadMedia, mediaFileName, mediaMime, mediaToMessage } fro
 import { sleep, runtime, mention, formatNumber } from './utils/format.js'
 import * as format from './utils/format.js'
 import { resolveTarget, targetLabel } from './utils/target.js'
+import {
+  buildWelcomeBack,
+  collectAfkNotices,
+  consumeAfkReturn
+} from './utils/afk.js'
 
 const COMMAND_TIMEOUT = 5 * 60 * 1000
 const LINK_RE =
@@ -209,25 +214,55 @@ const handleMessage = async (m, sock) => {
     }
   }
 
+  const sender = getSender(m, sock.user?.id)
   const messageType = getMessageType(m)
-  if (!['text', 'image', 'video', 'document', 'audio', 'viewonce'].includes(messageType)) return
-
   const text = extractText(m)
-  if (!text) return
-
   const prefixes = settings.getPrefixes()
-  if (!prefixes.length) return
+  const parsed = prefixes.length && text ? parseCommand(text, prefixes) : null
+  const command = parsed ? registry.commands.get(parsed.cmdName) : null
+  const isAfkCommand = command?.info?.name === 'afk'
 
-  const parsed = parseCommand(text, prefixes)
+  // Passive AFK handling runs for every incoming message, command or not.
+  // It works in both private chats and groups.
+  const afkReturn = consumeAfkReturn({
+    m,
+    sender,
+    messageType,
+    skip: isAfkCommand
+  })
+  if (afkReturn && !parsed) {
+    try {
+      await sock.sendMessage(
+        jid,
+        { text: buildWelcomeBack(afkReturn, m.pushName) },
+        { quoted: m }
+      )
+    } catch (error) {
+      logger.debug(`AFK welcome failed: ${error.message}`)
+    }
+  }
+
+  if (!parsed) {
+    const notices = collectAfkNotices({ m, sender, chatJid: jid })
+    if (notices.length) {
+      try {
+        await sock.sendMessage(jid, { text: notices.join('\n\n') }, { quoted: m })
+      } catch (error) {
+        logger.debug(`AFK notice failed: ${error.message}`)
+      }
+    }
+  }
+
+  if (!['text', 'image', 'video', 'document', 'audio', 'viewonce'].includes(messageType)) return
+  if (!text) return
+  if (!prefixes.length) return
   if (!parsed) return
 
-  const command = registry.commands.get(parsed.cmdName)
   if (!command) {
     logger.debug(`Unknown command: ${parsed.cmdName}`)
     return
   }
 
-  const sender = getSender(m, sock.user?.id)
   const owner = isOwner({ m, sender, sock })
   const privateMode = settings.isPrivate()
 

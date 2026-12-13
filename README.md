@@ -1,7 +1,7 @@
 # ALx-MD
 
 A modern, modular WhatsApp bot powered by **Baileys 7.2.1**. ALx-MD ships with
-94 commands across general, tools, fun, group, downloader, owner, and utility
+95 commands across general, tools, fun, group, downloader, owner, and utility
 categories — plus a clean folder-based architecture that makes adding your own
 commands trivial.
 
@@ -18,6 +18,7 @@ commands trivial.
 - ⚙️ **Layered configuration** — runtime settings → `.env` → `config.json` → defaults.
 - 👑 **Owner controls** — private/public mode, broadcast, restart, shutdown, stats.
 - 🛡️ **Group moderation** — antilink, warnings, welcome, goodbye, promote/demote, tag-all.
+- 😴 **AFK mode** — persistent away status with mention/reply notices in groups and DMs.
 - 📥 **Downloaders** — YouTube audio/video, TikTok, Instagram, and Pinterest (with sticker packs).
 - 🎨 **Media tools** — stickers, image conversion, TTS, QR codes, AI images.
 - 📊 **Persistence** — JSON storage for group settings, warnings, and usage stats.
@@ -261,12 +262,27 @@ packs, so the pack is delivered as sequential stickers.
 
 | Command | Aliases | Description |
 | ------- | ------- | ----------- |
+| `afk` | `away`, `brb` | Set an AFK status and auto-notify people who mention or reply to you |
 | `gcjid` | `gjid`, `groupjid` | Get a group JID from a link or the current chat |
 | `getpp` | `pp`, `avatar` | Fetch a user profile picture |
 | `jid` | `myjid`, `id` | Show JID details for debugging |
 | `nowa` | `wanumber`, `checkwa` | Check which numbers are registered on WhatsApp |
 | `profile` | `me`, `userinfo`, `whois` | Show a user profile picture and bio |
 | `save` | `keep`, `download` | Save a replied media message into the chat |
+
+### 😴 AFK
+
+```text
+.afk                     # mark yourself AFK with the default reason
+.afk eating dinner       # set a custom reason
+.afk off                 # clear AFK manually (aliases: back, stop, clear)
+```
+
+While you are AFK, mentioning or replying to you in **any group or DM** makes
+the bot reply with your reason and how long you have been away. The notice is
+rate-limited to once per chat per minute. Sending any normal message clears your
+AFK automatically and welcomes you back; the bot ignores its own outbound
+messages so returns are not triggered by replies it sends.
 
 Run `npm run commands` at any time to print the current list from the source.
 

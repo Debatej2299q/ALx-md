@@ -145,6 +145,40 @@ const db = {
     }
   },
 
+  getAfk: (keys) => {
+    const store = ensure()
+    const list = Array.isArray(keys) ? keys : [keys]
+    for (const key of list) {
+      if (key && store.users[key]?.afk) return store.users[key].afk
+    }
+    return null
+  },
+
+  setAfk: (keys, record = {}) => {
+    const store = ensure()
+    const list = [...new Set((Array.isArray(keys) ? keys : [keys]).filter(Boolean))]
+    for (const key of list) {
+      store.users[key] = { ...(store.users[key] || {}), afk: { ...record } }
+    }
+    save()
+    return list
+  },
+
+  clearAfk: (keys) => {
+    const store = ensure()
+    const list = [...new Set((Array.isArray(keys) ? keys : [keys]).filter(Boolean))]
+    let removed = null
+    for (const key of list) {
+      const user = store.users[key]
+      if (!user?.afk) continue
+      if (!removed) removed = user.afk
+      delete user.afk
+      if (!Object.keys(user).length) delete store.users[key]
+    }
+    if (removed) save()
+    return removed
+  },
+
   incrementCommand: (name) => {
     const store = ensure()
     store.stats.commands[name] = (store.stats.commands[name] || 0) + 1
